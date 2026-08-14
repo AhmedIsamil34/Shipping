@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="AppResources/AppResources.csproj" Id="5bbf723c-df95-4683-ad67-15765215a8ab" />
+  <Project Path="BL/BL.csproj" />
+  <Project Path="DAL/DAL.csproj" />
+  <Project Path="Domins/Domins.csproj" Id="f5f3507c-72f1-4b51-bcb2-6be6bb0ce7b9" />
+  <Project Path="UI/UI.csproj" />
+  <Project Path="WebApi/WebApi.csproj" />
+</Solution>
