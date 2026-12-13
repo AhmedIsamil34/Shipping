@@ -2,8 +2,9 @@
 using System;
 using System.Collections.Generic;
 
-namespace Domains;
+namespace Domins;
 
+//Domins
 public partial class TbCarrier : BaseTable
 {
     

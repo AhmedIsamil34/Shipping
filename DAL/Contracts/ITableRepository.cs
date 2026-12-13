@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Net.NetworkInformation;
 using System.Text;
 using System.Threading.Tasks;
@@ -18,8 +19,15 @@ namespace DAL.Contracts
 
         Task<bool> Update(T entity);
 
-        Task<bool> ChangeStatusAsync(Guid id, int status = 1);
+        Task<bool> ChangeStatusAsync(Guid id, Guid Userid, int status = 1);
 
         bool Delete(T entity);
+
+        Task<T?> GetFirstOrDefaultAsync(
+     Expression<Func<T, bool>> filter);
+
+        Task<List<T>> GetListAsync(
+            Expression<Func<T, bool>> filter);
     }
-    }
+}
+    

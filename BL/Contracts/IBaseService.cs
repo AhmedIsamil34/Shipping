@@ -14,11 +14,11 @@ namespace BL.Contracts
 
         Task<DTO?> GetByIdAsync(Guid id);
 
-        Task<bool> AddAsync(DTO dto, Guid userId);
+        Task<bool> AddAsync(DTO dto);
 
-        Task<bool> UpdateAsync(DTO dto, Guid userId);
+        Task<bool> UpdateAsync(DTO dto);
 
-        Task<bool> ChangeStatusAsync(Guid id, Guid userId, int status = 1);
+        Task<bool> ChangeStatusAsync(Guid id, int status = 1);
 
         bool Delete(T entity);
     }

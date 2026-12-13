@@ -1,5 +1,5 @@
 ﻿using BL.Dtos;
-using Domains;
+
 using System;
 using AutoMapper;
 using System.Collections.Generic;
@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using static System.Runtime.InteropServices.JavaScript.JSType;
+using Domins;
 namespace BL.Mapping
 {
     public class MappingProfile : Profile
@@ -15,6 +16,10 @@ namespace BL.Mapping
         {
             CreateMap<TbCarrier, CarrierDto>().ReverseMap();
             CreateMap<TbCity, CityDto>().ReverseMap();
+            CreateMap<VwCities, CityDto>().ReverseMap();
+
+            CreateMap<TbRefreshTokens, RefreshTokenDto>().ReverseMap();
+
             CreateMap<TbCountry, CountryDto>().ReverseMap();
             CreateMap<TbPaymentMethod, PaymentMethodDto>().ReverseMap();
             CreateMap<TbSetting, SettingDto>().ReverseMap();

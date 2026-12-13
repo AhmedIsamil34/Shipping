@@ -5,6 +5,7 @@ using DAL.Exceptions;
 using Domins;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
+using System.Linq.Expressions;
 
 namespace DAL.Repositories
 {
@@ -107,7 +108,7 @@ namespace DAL.Repositories
             }
         }
 
-        public async Task<bool> ChangeStatusAsync(Guid id, int status = 1)
+        public async Task<bool> ChangeStatusAsync(Guid id, Guid UserId , int status = 1)
         {
             try
             {
@@ -118,7 +119,7 @@ namespace DAL.Repositories
 
                 entity.CurrentState = status;
                 entity.UpdatedDate = DateTime.UtcNow;
-
+                entity.CreatedBy = UserId;
                 await _context.SaveChangesAsync();
 
                 return true;
@@ -152,6 +153,39 @@ namespace DAL.Repositories
                     ex,
                     ExceptionMessages.Delete<T>(entity.Id),
                     _logger);
+            }
+        }
+
+
+        public async Task<T?> GetFirstOrDefaultAsync(
+    Expression<Func<T, bool>> filter)
+        {
+            try
+            {
+                return await _dbSet
+                  
+                    .AsNoTracking()
+                    .FirstOrDefaultAsync(filter);
+            }
+            catch (Exception ex)
+            {
+                throw new DataAccessException(ex, "", _logger);
+            }
+        }
+
+        public async Task<List<T>> GetListAsync(
+            Expression<Func<T, bool>> filter)
+        {
+            try
+            {
+                return await _dbSet
+                    .Where(filter)
+                  
+                    .ToListAsync();
+            }
+            catch (Exception ex)
+            {
+                throw new DataAccessException(ex, "", _logger);
             }
         }
     }

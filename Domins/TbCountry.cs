@@ -1,8 +1,8 @@
-﻿using Domains;
+﻿
 using Domins;
 using System;
 using System.Collections.Generic;
-namespace Domains;
+namespace Domins;
 
 public partial class TbCountry : BaseTable
 {

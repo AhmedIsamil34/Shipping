@@ -4,29 +4,14 @@ using DAL.UserModels;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Serilog;
+using WebApi.Services;
+using WebApi;
 
 var builder = WebApplication.CreateBuilder(args);
 //maping
-builder.Services.AddAutoMapper(typeof(MappingProfile));
-builder.Services.AddDbContext<ShippingContext>(options =>
-          options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
-builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
-{
-    options.Password.RequiredLength = 8;
-    options.Password.RequireNonAlphanumeric = true;
-    options.Password.RequireUppercase = true;
-    options.User.RequireUniqueEmail = true;
-}).AddEntityFrameworkStores<ShippingContext>();
 
-// Configure Serilog for logging
-Log.Logger = new LoggerConfiguration()
-    .WriteTo.Console()
-    .WriteTo.MSSqlServer(
-        connectionString: builder.Configuration.GetConnectionString("DefaultConnection"),
-        tableName: "Log",
-        autoCreateSqlTable: true)
-    .CreateLogger();
-builder.Host.UseSerilog();
+RegisterServciesHelper.RegisterServices(builder);
+
 
 // Add services to the container.
 
@@ -35,7 +20,7 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-var app = builder.Build();
+WebApplication app = builder.Build();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -45,9 +30,28 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
 
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+
+    var userManager =
+        services.GetRequiredService<UserManager<ApplicationUser>>();
+
+    var roleManager =
+        services.GetRequiredService<RoleManager<IdentityRole>>();
+
+    var dbContext =
+        services.GetRequiredService<ShippingContext>();
+
+    await dbContext.Database.MigrateAsync();
+
+    await ContextConfig.SeedDataAsync(
+        userManager,
+        roleManager);
+}
 app.Run();

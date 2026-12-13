@@ -1,6 +1,6 @@
 ﻿using BL.Contracts;
 using BL.Dtos;
-using Domains;
+using Domins;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using UI.Helpers;
@@ -8,6 +8,7 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 namespace UI.Areas.admin.Controllers
 {
     [Area("admin")]
+    [Authorize]
     public class ShippingTypesController : Controller
     {
         private readonly IShippingType _shippingTypeService;
@@ -16,6 +17,8 @@ namespace UI.Areas.admin.Controllers
             _shippingTypeService = shippingTypeService;
         }
 
+
+        [HttpGet]
         public async Task<IActionResult> Index()
         {
             var data = await _shippingTypeService.GetAllAsync();
@@ -48,12 +51,12 @@ namespace UI.Areas.admin.Controllers
 
             try
             {
-                Guid userId = Guid.Empty; // استبدله بالمستخدم الحالي
+                
 
                 if (data.Id == Guid.Empty)
-                    await _shippingTypeService.AddAsync(data, userId);
+                    await _shippingTypeService.AddAsync(data);
                 else
-                    await _shippingTypeService.UpdateAsync(data, userId);
+                    await _shippingTypeService.UpdateAsync(data);
 
                 TempData["MessageType"] = MessageTypes.SaveSucess;
             }
@@ -73,9 +76,8 @@ namespace UI.Areas.admin.Controllers
 
             try
             {
-                Guid userId = Guid.Empty;
-
-                await _shippingTypeService.ChangeStatusAsync(id, userId, 0);
+          
+                await _shippingTypeService.ChangeStatusAsync(id, 0);
 
                 TempData["MessageType"] = MessageTypes.DeleteSuccess;
             }

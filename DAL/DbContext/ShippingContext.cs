@@ -1,9 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using Microsoft.EntityFrameworkCore;
-using Domains;
+﻿using DAL.UserModels;
+
+using Domins;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
-using DAL.UserModels;
+using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections.Generic;
 namespace DAL;
 
 public partial class ShippingContext : IdentityDbContext<ApplicationUser>
@@ -41,7 +42,8 @@ public partial class ShippingContext : IdentityDbContext<ApplicationUser>
 
     public virtual DbSet<TbUserSubscription> TbUserSubscriptions { get; set; }
 
-    
+    public virtual DbSet<VwCities> VwCities { get; set; }
+    public virtual DbSet<TbRefreshTokens> TbRefreshTokens { get; set; }
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -219,7 +221,26 @@ public partial class ShippingContext : IdentityDbContext<ApplicationUser>
                 .HasForeignKey(d => d.PackageId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_TbUserSubscriptions_TbSubscriptionPackages");
+        }); modelBuilder.Entity<TbRefreshTokens>(entity =>
+        {
+            // Set Id as Guid and configure it as the primary key
+            entity.HasKey(e => e.Id);
+
+            // Set default value for Id as Guid
+            entity.Property(e => e.Id).HasDefaultValueSql("NEWID()");
+
+            // Configure CurrentState as an integer (e.g., 0 = Active, 1 = Revoked)
+            entity.Property(e => e.CurrentState)
+                .HasDefaultValue(1) // Set default value to 0 (active)
+                .IsRequired();
+
+            // Configure CreatedBy, CreatedDate, UpdatedBy, and UpdatedDate
+            entity.Property(e => e.CreatedBy).IsRequired();
+            entity.Property(e => e.CreatedDate).IsRequired().HasDefaultValueSql("GETDATE()");
+            entity.Property(e => e.UpdatedDate).HasDefaultValueSql("GETDATE()");
         });
+
+        modelBuilder.Entity<VwCities>().ToView("VwCities");
 
         OnModelCreatingPartial(modelBuilder);
     }

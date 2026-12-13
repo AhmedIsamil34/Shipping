@@ -15,13 +15,14 @@ namespace BL.Services
     {
         private readonly IGenericRepository<T> _repository;
         private readonly IMapper _mapper;
-
+       private readonly IUserService _userService;
         public BaseService(
             IGenericRepository<T> repository,
-            IMapper mapper)
+            IMapper mapper ,IUserService userService)
         {
             _repository = repository;
             _mapper = mapper;
+            _userService = userService;
         }
 
         public async Task<List<DTO>> GetAllAsync()
@@ -40,30 +41,30 @@ namespace BL.Services
             return _mapper.Map<DTO>(entity);
         }
 
-        public async Task<bool> AddAsync(DTO dto, Guid userId)
+        public async Task<bool> AddAsync(DTO dto)
         {
             var entity = _mapper.Map<T>(dto);
 
-            entity.CreatedBy = userId;
+            entity.CreatedBy = _userService.GetLoggedInUser();
 
             return await _repository.AddAsync(entity);
         }
 
-        public async Task<bool> UpdateAsync(DTO dto, Guid userId)
+        public async Task<bool> UpdateAsync(DTO dto)
         {
             var entity = _mapper.Map<T>(dto);
 
-            entity.UpdatedBy = userId;
+            entity.UpdatedBy = _userService.GetLoggedInUser();
 
             return await _repository.Update(entity);
         }
 
         public async Task<bool> ChangeStatusAsync(
             Guid id,
-            Guid userId,
+           
             int status = 1)
         {
-            return await _repository.ChangeStatusAsync(id, status);
+            return await _repository.ChangeStatusAsync(id, _userService.GetLoggedInUser(), status);
         }
 
         public bool Delete(T entity)

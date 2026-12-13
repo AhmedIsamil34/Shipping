@@ -2,7 +2,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Domains;
+namespace Domins;
 
 public partial class TbShippingType : BaseTable
 {
