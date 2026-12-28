@@ -10,12 +10,15 @@ using Domins;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Serilog;
+using System.Net.Http.Headers;
 using Ui.Services;
 using UI;
 using UI.Services;
 
 
 var builder = WebApplication.CreateBuilder(args);
+
+
 
 RegisterServciesHelper.لRegisterServices(builder);
 builder.Services.AddHttpClient("WebApi", client =>
@@ -60,9 +63,9 @@ using (var scope = app.Services.CreateScope())
 
     await dbContext.Database.MigrateAsync();
 
-    await ContextConfig.SeedDataAsync(
+   await ContextConfig.SeedDataAsync(
         userManager,
-        roleManager);
+       roleManager);
 }
 
 app.Run();

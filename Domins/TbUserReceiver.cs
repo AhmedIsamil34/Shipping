@@ -20,9 +20,14 @@ public partial class TbUserReceiver : BaseTable
 
     public string Address { get; set; } = null!;
 
-   
+    public string PostalCode { get; set; } 
+
+    public string OtherAddress { get; set; } = null!;
+    public string Contact { get; set; } = null!;
+
+
 
     public virtual TbCity City { get; set; } = null!;
 
-    public virtual ICollection<TbShippment> TbShippments { get; set; } = new List<TbShippment>();
+    public virtual ICollection<TbShipment> TbShippments { get; set; } = new List<TbShipment>();
 }

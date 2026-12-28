@@ -4,17 +4,18 @@ using System.Collections.Generic;
 
 namespace Domins;
 
-public partial class TbShippment : BaseTable
+public partial class TbShipment : BaseTable
 {
 
 
-    public DateTime ShippingDate { get; set; }
-
+    public DateTime ShipingDate { get; set; }
+    public DateTime DelivryData { get; set; }
     public Guid SenderId { get; set; }
 
     public Guid ReceiverId { get; set; }
 
-    public Guid ShippingTypeId { get; set; }
+    public Guid ShipingTypeId { get; set; }
+    public Guid ? ShipingPackgingId { get; set; }
 
     public double Width { get; set; }
 
@@ -26,7 +27,7 @@ public partial class TbShippment : BaseTable
 
     public decimal PackageValue { get; set; }
 
-    public decimal ShippingRate { get; set; }
+    public decimal ShipingRate { get; set; }
 
     public Guid? PaymentMethodId { get; set; }
 
@@ -41,9 +42,9 @@ public partial class TbShippment : BaseTable
 
     public virtual TbUserReceiver Receiver { get; set; } = null!;
 
-    public virtual TbUserSebder Sender { get; set; } = null!;
+    public virtual TbUserSender Sender { get; set; } = null!;
 
     public virtual TbShippingType ShippingType { get; set; } = null!;
-
+    public virtual TbShipingPackging ShipingPackging { get; set; } = null!;
     public virtual ICollection<TbShippmentStatus> TbShippmentStatuses { get; set; } = new List<TbShippmentStatus>();
 }

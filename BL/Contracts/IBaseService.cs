@@ -15,7 +15,7 @@ namespace BL.Contracts
         Task<DTO?> GetByIdAsync(Guid id);
 
         Task<bool> AddAsync(DTO dto);
-
+        Task<(bool Success, Guid Id)> Add(DTO dto);
         Task<bool> UpdateAsync(DTO dto);
 
         Task<bool> ChangeStatusAsync(Guid id, int status = 1);

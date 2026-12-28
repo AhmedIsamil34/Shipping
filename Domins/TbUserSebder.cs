@@ -1,10 +1,11 @@
 ﻿using Domins;
 using System;
 using System.Collections.Generic;
+using System.Net;
 
 namespace Domins;
 
-public partial class TbUserSebder : BaseTable
+public partial class TbUserSender : BaseTable
 {
   
 
@@ -19,10 +20,16 @@ public partial class TbUserSebder : BaseTable
     public Guid CityId { get; set; }
 
     public string Address { get; set; } = null!;
+    public string Contact { get; set; } = null!;
 
-  
+    public string PostalCode { get; set; }
+
+    public string OtherAddress { get; set; } = null!;
+
+    public bool IsDefault { get; set; } 
+
 
     public virtual TbCity City { get; set; } = null!;
 
-    public virtual ICollection<TbShippment> TbShippments { get; set; } = new List<TbShippment>();
+    public virtual ICollection<TbShipment> TbShippments { get; set; } = new List<TbShipment>();
 }

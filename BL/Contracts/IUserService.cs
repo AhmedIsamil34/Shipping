@@ -12,7 +12,7 @@ namespace BL.Contracts
     {
         Task<UserResultDto> RegisterAsync(UserDto model);
 
-        Task<UserResultDto> LoginAsync(UserDto model);
+        Task<UserResultDto> LoginAsync(LoginDto model);
 
         Task LogoutAsync();
 

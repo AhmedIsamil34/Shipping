@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace BL.Dtos;
 
-public partial class UserSebderDto : BaseDto
+public partial class UserSenderDto : BaseDto
 {
     public Guid UserId { get; set; }
 
@@ -14,6 +14,9 @@ public partial class UserSebderDto : BaseDto
     public string Phone { get; set; } = null!;
 
     public Guid CityId { get; set; }
-
+    public string PostalCode { get; set; }
+    public bool IsDefault { get; set; }
+    public string OtherAddress { get; set; } = null!;
+    public string Contact { get; set; } = null!;
     public string Address { get; set; } = null!;
 }

@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Ui.Services
 
 {
+
     public static class ContextConfig
     {
         private const string SeedAdminEmail = "admin@gmail.com";
@@ -82,3 +83,5 @@ namespace Ui.Services
         }
     }
 }
+
+

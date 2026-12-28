@@ -3,15 +3,21 @@ using System.Collections.Generic;
 
 namespace BL.Dtos;
 
-public partial class ShippmentDto : BaseDto
+public partial class ShipmentDto : BaseDto
 {
-    public DateTime ShippingDate { get; set; }
-
+    public DateTime ShipingDate { get; set; }
+    public DateTime DeliveryDate { get; set; }
+    public Guid? ShipingPackgingId { get; set; }
     public Guid SenderId { get; set; }
 
     public Guid ReceiverId { get; set; }
 
     public Guid ShippingTypeId { get; set; }
+
+
+    public UserSenderDto UserSender { get; set; }
+
+    public UserReceiverDto UserReceiver { get; set; }
 
     public double Width { get; set; }
 

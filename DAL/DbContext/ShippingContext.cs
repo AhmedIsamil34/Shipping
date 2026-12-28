@@ -30,7 +30,7 @@ public partial class ShippingContext : IdentityDbContext<ApplicationUser>
 
     public virtual DbSet<TbShippingType> TbShippingTypes { get; set; }
 
-    public virtual DbSet<TbShippment> TbShippments { get; set; }
+    public virtual DbSet<TbShipment> TbShippments { get; set; }
 
     public virtual DbSet<TbShippmentStatus> TbShippmentStatuses { get; set; }
 
@@ -38,10 +38,10 @@ public partial class ShippingContext : IdentityDbContext<ApplicationUser>
 
     public virtual DbSet<TbUserReceiver> TbUserReceivers { get; set; }
 
-    public virtual DbSet<TbUserSebder> TbUserSebders { get; set; }
+    public virtual DbSet<TbUserSender> TbUserSenders { get; set; }
 
     public virtual DbSet<TbUserSubscription> TbUserSubscriptions { get; set; }
-
+    public virtual DbSet<TbShipingPackging> TbShipingPackgings { get; set; }
     public virtual DbSet<VwCities> VwCities { get; set; }
     public virtual DbSet<TbRefreshTokens> TbRefreshTokens { get; set; }
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -123,13 +123,13 @@ public partial class ShippingContext : IdentityDbContext<ApplicationUser>
             entity.Property(e => e.UpdatedDate).HasColumnType("datetime");
         });
 
-        modelBuilder.Entity<TbShippment>(entity =>
+        modelBuilder.Entity<TbShipment>(entity =>
         {
             entity.Property(e => e.Id).HasDefaultValueSql("(newid())");
             entity.Property(e => e.CreatedDate).HasColumnType("datetime");
             entity.Property(e => e.PackageValue).HasColumnType("decimal(8, 4)");
-            entity.Property(e => e.ShippingDate).HasColumnType("datetime");
-            entity.Property(e => e.ShippingRate).HasColumnType("decimal(8, 4)");
+            entity.Property(e => e.ShipingDate).HasColumnType("datetime");
+            entity.Property(e => e.ShipingRate).HasColumnType("decimal(8, 4)");
             entity.Property(e => e.UpdatedDate).HasColumnType("datetime");
 
             entity.HasOne(d => d.PaymentMethod).WithMany(p => p.TbShippments)
@@ -147,7 +147,7 @@ public partial class ShippingContext : IdentityDbContext<ApplicationUser>
                 .HasConstraintName("FK_TbShippments_TbUserSebders");
 
             entity.HasOne(d => d.ShippingType).WithMany(p => p.TbShippments)
-                .HasForeignKey(d => d.ShippingTypeId)
+                .HasForeignKey(d => d.ShipingTypeId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_TbShippments_TbShippingTypes");
         });
@@ -194,7 +194,7 @@ public partial class ShippingContext : IdentityDbContext<ApplicationUser>
                 .HasConstraintName("FK_TbUserReceivers_TbCities");
         });
 
-        modelBuilder.Entity<TbUserSebder>(entity =>
+        modelBuilder.Entity<TbUserSender>(entity =>
         {
             entity.Property(e => e.Id).HasDefaultValueSql("(newid())");
             entity.Property(e => e.Address).HasMaxLength(500);
@@ -204,10 +204,10 @@ public partial class ShippingContext : IdentityDbContext<ApplicationUser>
             entity.Property(e => e.SenderName).HasMaxLength(200);
             entity.Property(e => e.UpdatedDate).HasColumnType("datetime");
 
-            entity.HasOne(d => d.City).WithMany(p => p.TbUserSebders)
+            entity.HasOne(d => d.City).WithMany(p => p.TbUserSenders)
                 .HasForeignKey(d => d.CityId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_TbUserSebders_TbCities");
+                .HasConstraintName("FK_TbUserSenders_TbCities");
         });
 
         modelBuilder.Entity<TbUserSubscription>(entity =>

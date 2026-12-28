@@ -1,7 +1,9 @@
 ﻿using BL.Contracts;
+using BL.Contracts.Shipment;
+using BL.Contracts.Shipment.Shipment;
 using BL.Mapping;
 using BL.Services;
-
+using BL.Services.Shipment;
 using DAL;
 using DAL.Contracts;
 using DAL.Repositories;
@@ -11,15 +13,22 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Serilog;
+using System.Net.Http.Headers;
+using Ui.Services;
 using UI.Services;
 
 namespace UI
 {
     public class RegisterServciesHelper()
     {
-        [Obsolete]
+     
         public static void لRegisterServices(WebApplicationBuilder builder)
         {
+            builder.Services.AddHttpClient("ApiClient", client =>
+            {
+                // Base URL will be configured in GenericApiClient constructor using appsettings.json
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+            });
             //#1
             builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
          .AddCookie(options =>
@@ -61,7 +70,8 @@ namespace UI
             builder.Services.AddScoped(
                 typeof(IGenericRepository<>),
                 typeof(GenericRepository<>));
-
+            //builder.Services.AddScoped<IGenericRepository<TbShippingType>, DAL.Repositories.GenericRepository<TbShippingType>>();
+            builder.Services.AddScoped<GenericApiClient>();
             builder.Services.AddScoped(
                 typeof(IBaseService<,>),
                 typeof(BaseService<,>));
@@ -71,6 +81,14 @@ namespace UI
             builder.Services.AddHttpContextAccessor();
             builder.Services.AddScoped<IUserService, UserService>();
             builder.Services.AddScoped(typeof(IViewRepository<>), typeof(ViewRepository<>));
+            builder.Services.AddScoped<IPackgingTypes, ShipingPackgingService>();
+            builder.Services.AddScoped<ISenderService, SenderService>();
+            builder.Services.AddScoped<IReceiverService, ReceiverService>();
+
+            builder.Services.AddScoped<IShipment, ShipmentService>();
+            builder.Services.AddScoped<ITrackingNumberService, TrackingNumberService>();
+            builder.Services.AddScoped<IRateCalculatorService, RateCalculatorService>();
+            builder.Services.AddScoped<IPaymentMethods,PaymentMethodsService>();
 
 
         }

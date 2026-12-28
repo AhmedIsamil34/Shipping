@@ -20,5 +20,5 @@ public partial class TbCity : BaseTable
 
     public virtual ICollection<TbUserReceiver> TbUserReceivers { get; set; } = new List<TbUserReceiver>();
 
-    public virtual ICollection<TbUserSebder> TbUserSebders { get; set; } = new List<TbUserSebder>();
+    public virtual ICollection<TbUserSender> TbUserSenders { get; set; } = new List<TbUserSender>();
 }

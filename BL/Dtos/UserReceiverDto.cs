@@ -14,6 +14,9 @@ public partial class UserReceiverDto : BaseDto
     public string Phone { get; set; } = null!;
 
     public Guid CityId { get; set; }
+    public string PostalCode { get; set; }
 
+    public string OtherAddress { get; set; } = null!;
+    public string Contact { get; set; } = null!;
     public string Address { get; set; } = null!;
 }

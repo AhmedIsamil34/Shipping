@@ -17,17 +17,17 @@ namespace BL.Mapping
             CreateMap<TbCarrier, CarrierDto>().ReverseMap();
             CreateMap<TbCity, CityDto>().ReverseMap();
             CreateMap<VwCities, CityDto>().ReverseMap();
-
+            CreateMap<TbPaymentMethod, PaymentMethodDto>().ReverseMap();
             CreateMap<TbRefreshTokens, RefreshTokenDto>().ReverseMap();
 
             CreateMap<TbCountry, CountryDto>().ReverseMap();
             CreateMap<TbPaymentMethod, PaymentMethodDto>().ReverseMap();
             CreateMap<TbSetting, SettingDto>().ReverseMap();
             CreateMap<TbShippingType, ShippingTypeDto>().ReverseMap();
-            CreateMap<TbShippment, ShippmentDto>().ReverseMap();
+            CreateMap<TbShipment, ShipmentDto>().ReverseMap();
             CreateMap<TbShippmentStatus, ShippmentStatusDto>().ReverseMap();
             CreateMap<TbSubscriptionPackage, SubscriptionPackageDto>().ReverseMap();
-            CreateMap<TbUserSebder, UserSebderDto>().ReverseMap();
+            CreateMap<TbUserSender, UserSenderDto>().ReverseMap();
             CreateMap<TbUserReceiver, UserReceiverDto>().ReverseMap();
             CreateMap<TbUserSubscription, UserSubscriptionDto>().ReverseMap();
         }

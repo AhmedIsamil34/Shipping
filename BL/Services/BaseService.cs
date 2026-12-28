@@ -46,10 +46,21 @@ namespace BL.Services
             var entity = _mapper.Map<T>(dto);
 
             entity.CreatedBy = _userService.GetLoggedInUser();
+            entity.CurrentState = 1;
 
             return await _repository.AddAsync(entity);
         }
+        public async Task<(bool Success, Guid Id)> Add(DTO dto)
+        {
+            var entity = _mapper.Map<T>(dto);
 
+            entity.CreatedBy = _userService.GetLoggedInUser();
+            entity.CurrentState = 1;
+
+            var result = await _repository.AddAsync(entity);
+
+            return (result, entity.Id);
+        }
         public async Task<bool> UpdateAsync(DTO dto)
         {
             var entity = _mapper.Map<T>(dto);
@@ -71,6 +82,8 @@ namespace BL.Services
         {
             return _repository.Delete(entity);
         }
+
+       
     }
 }
    

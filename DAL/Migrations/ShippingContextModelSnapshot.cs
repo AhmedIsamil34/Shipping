@@ -41,6 +41,14 @@ namespace DAL.Migrations
                     b.Property<bool>("EmailConfirmed")
                         .HasColumnType("bit");
 
+                    b.Property<string>("FirstName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("LastName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<bool>("LockoutEnabled")
                         .HasColumnType("bit");
 
@@ -56,6 +64,10 @@ namespace DAL.Migrations
                         .HasColumnType("nvarchar(256)");
 
                     b.Property<string>("PasswordHash")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Phone")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("PhoneNumber")
@@ -87,7 +99,7 @@ namespace DAL.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
-            modelBuilder.Entity("Domains.TbCarrier", b =>
+            modelBuilder.Entity("Domins.TbCarrier", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -119,7 +131,7 @@ namespace DAL.Migrations
                     b.ToTable("TbCarriers");
                 });
 
-            modelBuilder.Entity("Domains.TbCity", b =>
+            modelBuilder.Entity("Domins.TbCity", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -163,7 +175,7 @@ namespace DAL.Migrations
                     b.ToTable("TbCities");
                 });
 
-            modelBuilder.Entity("Domains.TbCountry", b =>
+            modelBuilder.Entity("Domins.TbCountry", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -200,7 +212,7 @@ namespace DAL.Migrations
                     b.ToTable("TbCountries");
                 });
 
-            modelBuilder.Entity("Domains.TbPaymentMethod", b =>
+            modelBuilder.Entity("Domins.TbPaymentMethod", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -240,7 +252,51 @@ namespace DAL.Migrations
                     b.ToTable("TbPaymentMethods");
                 });
 
-            modelBuilder.Entity("Domains.TbSetting", b =>
+            modelBuilder.Entity("Domins.TbRefreshTokens", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasDefaultValueSql("NEWID()");
+
+                    b.Property<Guid>("CreatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETDATE()");
+
+                    b.Property<int>("CurrentState")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(1);
+
+                    b.Property<DateTime>("ExpiresAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Token")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETDATE()");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("TbRefreshTokens");
+                });
+
+            modelBuilder.Entity("Domins.TbSetting", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -273,7 +329,124 @@ namespace DAL.Migrations
                     b.ToTable("TbSetting", (string)null);
                 });
 
-            modelBuilder.Entity("Domains.TbShippingType", b =>
+            modelBuilder.Entity("Domins.TbShipingPackging", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("CreatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("CurrentState")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ShipingPackgingAname")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ShipingPackgingEname")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("TbShipingPackgings");
+                });
+
+            modelBuilder.Entity("Domins.TbShipment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasDefaultValueSql("(newid())");
+
+                    b.Property<Guid>("CreatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime");
+
+                    b.Property<int>("CurrentState")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("DelivryData")
+                        .HasColumnType("datetime2");
+
+                    b.Property<double>("Height")
+                        .HasColumnType("float");
+
+                    b.Property<double>("Length")
+                        .HasColumnType("float");
+
+                    b.Property<decimal>("PackageValue")
+                        .HasColumnType("decimal(8, 4)");
+
+                    b.Property<Guid?>("PaymentMethodId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ReceiverId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("ReferenceId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("SenderId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("ShipingDate")
+                        .HasColumnType("datetime");
+
+                    b.Property<Guid?>("ShipingPackgingId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("ShipingRate")
+                        .HasColumnType("decimal(8, 4)");
+
+                    b.Property<Guid>("ShipingTypeId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<double?>("TrackingNumber")
+                        .HasColumnType("float");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime");
+
+                    b.Property<Guid?>("UserSubscriptionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<double>("Weight")
+                        .HasColumnType("float");
+
+                    b.Property<double>("Width")
+                        .HasColumnType("float");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PaymentMethodId");
+
+                    b.HasIndex("ReceiverId");
+
+                    b.HasIndex("SenderId");
+
+                    b.HasIndex("ShipingPackgingId");
+
+                    b.HasIndex("ShipingTypeId");
+
+                    b.ToTable("TbShippments");
+                });
+
+            modelBuilder.Entity("Domins.TbShippingType", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -313,84 +486,7 @@ namespace DAL.Migrations
                     b.ToTable("TbShippingTypes");
                 });
 
-            modelBuilder.Entity("Domains.TbShippment", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier")
-                        .HasDefaultValueSql("(newid())");
-
-                    b.Property<Guid>("CreatedBy")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTime>("CreatedDate")
-                        .HasColumnType("datetime");
-
-                    b.Property<int>("CurrentState")
-                        .HasColumnType("int");
-
-                    b.Property<double>("Height")
-                        .HasColumnType("float");
-
-                    b.Property<double>("Length")
-                        .HasColumnType("float");
-
-                    b.Property<decimal>("PackageValue")
-                        .HasColumnType("decimal(8, 4)");
-
-                    b.Property<Guid?>("PaymentMethodId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("ReceiverId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid?>("ReferenceId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("SenderId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTime>("ShippingDate")
-                        .HasColumnType("datetime");
-
-                    b.Property<decimal>("ShippingRate")
-                        .HasColumnType("decimal(8, 4)");
-
-                    b.Property<Guid>("ShippingTypeId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<double?>("TrackingNumber")
-                        .HasColumnType("float");
-
-                    b.Property<Guid?>("UpdatedBy")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTime?>("UpdatedDate")
-                        .HasColumnType("datetime");
-
-                    b.Property<Guid?>("UserSubscriptionId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<double>("Weight")
-                        .HasColumnType("float");
-
-                    b.Property<double>("Width")
-                        .HasColumnType("float");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("PaymentMethodId");
-
-                    b.HasIndex("ReceiverId");
-
-                    b.HasIndex("SenderId");
-
-                    b.HasIndex("ShippingTypeId");
-
-                    b.ToTable("TbShippments");
-                });
-
-            modelBuilder.Entity("Domains.TbShippmentStatus", b =>
+            modelBuilder.Entity("Domins.TbShippmentStatus", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -430,7 +526,7 @@ namespace DAL.Migrations
                     b.ToTable("TbShippmentStatus", (string)null);
                 });
 
-            modelBuilder.Entity("Domains.TbSubscriptionPackage", b =>
+            modelBuilder.Entity("Domins.TbSubscriptionPackage", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -471,7 +567,7 @@ namespace DAL.Migrations
                     b.ToTable("TbSubscriptionPackages");
                 });
 
-            modelBuilder.Entity("Domains.TbUserReceiver", b =>
+            modelBuilder.Entity("Domins.TbUserReceiver", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -485,6 +581,10 @@ namespace DAL.Migrations
 
                     b.Property<Guid>("CityId")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Contact")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<Guid>("CreatedBy")
                         .HasColumnType("uniqueidentifier");
@@ -500,10 +600,18 @@ namespace DAL.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
+                    b.Property<string>("OtherAddress")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Phone")
                         .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("PostalCode")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("ReceiverName")
                         .IsRequired()
@@ -526,7 +634,7 @@ namespace DAL.Migrations
                     b.ToTable("TbUserReceivers");
                 });
 
-            modelBuilder.Entity("Domains.TbUserSebder", b =>
+            modelBuilder.Entity("Domins.TbUserSender", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -540,6 +648,10 @@ namespace DAL.Migrations
 
                     b.Property<Guid>("CityId")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Contact")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<Guid>("CreatedBy")
                         .HasColumnType("uniqueidentifier");
@@ -555,10 +667,21 @@ namespace DAL.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
+                    b.Property<bool>("IsDefault")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("OtherAddress")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Phone")
                         .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("PostalCode")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("SenderName")
                         .IsRequired()
@@ -578,10 +701,10 @@ namespace DAL.Migrations
 
                     b.HasIndex("CityId");
 
-                    b.ToTable("TbUserSebders");
+                    b.ToTable("TbUserSenders");
                 });
 
-            modelBuilder.Entity("Domains.TbUserSubscription", b =>
+            modelBuilder.Entity("Domins.TbUserSubscription", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -619,49 +742,6 @@ namespace DAL.Migrations
                     b.ToTable("TbUserSubscriptions");
                 });
 
-            modelBuilder.Entity("Domins.TbRefreshTokens", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier")
-                        .HasDefaultValueSql("NEWID()");
-
-                    b.Property<Guid>("CreatedBy")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTime>("CreatedDate")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("datetime2")
-                        .HasDefaultValueSql("GETDATE()");
-
-                    b.Property<int>("CurrentState")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasDefaultValue(1);
-
-                    b.Property<DateTime>("ExpiresAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("Token")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<Guid?>("UpdatedBy")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTime?>("UpdatedDate")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("datetime2")
-                        .HasDefaultValueSql("GETDATE()");
-
-                    b.Property<Guid>("UserId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("RefreshTokens");
-                });
-
             modelBuilder.Entity("Domins.VwCities", b =>
                 {
                     b.Property<Guid>("Id")
@@ -681,21 +761,6 @@ namespace DAL.Migrations
 
                     b.Property<Guid>("CountryId")
                         .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("CreatedBy")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTime>("CreatedDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<int>("CurrentState")
-                        .HasColumnType("int");
-
-                    b.Property<Guid?>("UpdatedBy")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTime?>("UpdatedDate")
-                        .HasColumnType("datetime2");
 
                     b.HasKey("Id");
 
@@ -837,9 +902,9 @@ namespace DAL.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("Domains.TbCity", b =>
+            modelBuilder.Entity("Domins.TbCity", b =>
                 {
-                    b.HasOne("Domains.TbCountry", "Country")
+                    b.HasOne("Domins.TbCountry", "Country")
                         .WithMany("TbCities")
                         .HasForeignKey("CountryId")
                         .IsRequired()
@@ -848,28 +913,32 @@ namespace DAL.Migrations
                     b.Navigation("Country");
                 });
 
-            modelBuilder.Entity("Domains.TbShippment", b =>
+            modelBuilder.Entity("Domins.TbShipment", b =>
                 {
-                    b.HasOne("Domains.TbPaymentMethod", "PaymentMethod")
+                    b.HasOne("Domins.TbPaymentMethod", "PaymentMethod")
                         .WithMany("TbShippments")
                         .HasForeignKey("PaymentMethodId")
                         .HasConstraintName("FK_TbShippments_TbPaymentMethods");
 
-                    b.HasOne("Domains.TbUserReceiver", "Receiver")
+                    b.HasOne("Domins.TbUserReceiver", "Receiver")
                         .WithMany("TbShippments")
                         .HasForeignKey("ReceiverId")
                         .IsRequired()
                         .HasConstraintName("FK_TbShippments_TbUserReceivers");
 
-                    b.HasOne("Domains.TbUserSebder", "Sender")
+                    b.HasOne("Domins.TbUserSender", "Sender")
                         .WithMany("TbShippments")
                         .HasForeignKey("SenderId")
                         .IsRequired()
                         .HasConstraintName("FK_TbShippments_TbUserSebders");
 
-                    b.HasOne("Domains.TbShippingType", "ShippingType")
+                    b.HasOne("Domins.TbShipingPackging", "ShipingPackging")
                         .WithMany("TbShippments")
-                        .HasForeignKey("ShippingTypeId")
+                        .HasForeignKey("ShipingPackgingId");
+
+                    b.HasOne("Domins.TbShippingType", "ShippingType")
+                        .WithMany("TbShippments")
+                        .HasForeignKey("ShipingTypeId")
                         .IsRequired()
                         .HasConstraintName("FK_TbShippments_TbShippingTypes");
 
@@ -879,18 +948,20 @@ namespace DAL.Migrations
 
                     b.Navigation("Sender");
 
+                    b.Navigation("ShipingPackging");
+
                     b.Navigation("ShippingType");
                 });
 
-            modelBuilder.Entity("Domains.TbShippmentStatus", b =>
+            modelBuilder.Entity("Domins.TbShippmentStatus", b =>
                 {
-                    b.HasOne("Domains.TbCarrier", "Carrier")
+                    b.HasOne("Domins.TbCarrier", "Carrier")
                         .WithMany("TbShippmentStatuses")
                         .HasForeignKey("CarrierId")
                         .IsRequired()
                         .HasConstraintName("FK_TbShippmentStatus_TbCarriers");
 
-                    b.HasOne("Domains.TbShippment", "Shippment")
+                    b.HasOne("Domins.TbShipment", "Shippment")
                         .WithMany("TbShippmentStatuses")
                         .HasForeignKey("ShippmentId")
                         .HasConstraintName("FK_TbShippmentStatus_TbShippments");
@@ -900,9 +971,9 @@ namespace DAL.Migrations
                     b.Navigation("Shippment");
                 });
 
-            modelBuilder.Entity("Domains.TbUserReceiver", b =>
+            modelBuilder.Entity("Domins.TbUserReceiver", b =>
                 {
-                    b.HasOne("Domains.TbCity", "City")
+                    b.HasOne("Domins.TbCity", "City")
                         .WithMany("TbUserReceivers")
                         .HasForeignKey("CityId")
                         .IsRequired()
@@ -911,20 +982,20 @@ namespace DAL.Migrations
                     b.Navigation("City");
                 });
 
-            modelBuilder.Entity("Domains.TbUserSebder", b =>
+            modelBuilder.Entity("Domins.TbUserSender", b =>
                 {
-                    b.HasOne("Domains.TbCity", "City")
-                        .WithMany("TbUserSebders")
+                    b.HasOne("Domins.TbCity", "City")
+                        .WithMany("TbUserSenders")
                         .HasForeignKey("CityId")
                         .IsRequired()
-                        .HasConstraintName("FK_TbUserSebders_TbCities");
+                        .HasConstraintName("FK_TbUserSenders_TbCities");
 
                     b.Navigation("City");
                 });
 
-            modelBuilder.Entity("Domains.TbUserSubscription", b =>
+            modelBuilder.Entity("Domins.TbUserSubscription", b =>
                 {
-                    b.HasOne("Domains.TbSubscriptionPackage", "Package")
+                    b.HasOne("Domins.TbSubscriptionPackage", "Package")
                         .WithMany("TbUserSubscriptions")
                         .HasForeignKey("PackageId")
                         .IsRequired()
@@ -984,49 +1055,54 @@ namespace DAL.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Domains.TbCarrier", b =>
+            modelBuilder.Entity("Domins.TbCarrier", b =>
                 {
                     b.Navigation("TbShippmentStatuses");
                 });
 
-            modelBuilder.Entity("Domains.TbCity", b =>
+            modelBuilder.Entity("Domins.TbCity", b =>
                 {
                     b.Navigation("TbUserReceivers");
 
-                    b.Navigation("TbUserSebders");
+                    b.Navigation("TbUserSenders");
                 });
 
-            modelBuilder.Entity("Domains.TbCountry", b =>
+            modelBuilder.Entity("Domins.TbCountry", b =>
                 {
                     b.Navigation("TbCities");
                 });
 
-            modelBuilder.Entity("Domains.TbPaymentMethod", b =>
+            modelBuilder.Entity("Domins.TbPaymentMethod", b =>
                 {
                     b.Navigation("TbShippments");
                 });
 
-            modelBuilder.Entity("Domains.TbShippingType", b =>
+            modelBuilder.Entity("Domins.TbShipingPackging", b =>
                 {
                     b.Navigation("TbShippments");
                 });
 
-            modelBuilder.Entity("Domains.TbShippment", b =>
+            modelBuilder.Entity("Domins.TbShipment", b =>
                 {
                     b.Navigation("TbShippmentStatuses");
                 });
 
-            modelBuilder.Entity("Domains.TbSubscriptionPackage", b =>
-                {
-                    b.Navigation("TbUserSubscriptions");
-                });
-
-            modelBuilder.Entity("Domains.TbUserReceiver", b =>
+            modelBuilder.Entity("Domins.TbShippingType", b =>
                 {
                     b.Navigation("TbShippments");
                 });
 
-            modelBuilder.Entity("Domains.TbUserSebder", b =>
+            modelBuilder.Entity("Domins.TbSubscriptionPackage", b =>
+                {
+                    b.Navigation("TbUserSubscriptions");
+                });
+
+            modelBuilder.Entity("Domins.TbUserReceiver", b =>
+                {
+                    b.Navigation("TbShippments");
+                });
+
+            modelBuilder.Entity("Domins.TbUserSender", b =>
                 {
                     b.Navigation("TbShippments");
                 });

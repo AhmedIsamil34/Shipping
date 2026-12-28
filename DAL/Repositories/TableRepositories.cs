@@ -65,7 +65,7 @@ namespace DAL.Repositories
                 entity.CreatedDate = DateTime.UtcNow;
                 entity.CurrentState = 1;
 
-                await _dbSet.AddAsync(entity);
+             await     _dbSet.AddAsync(entity);
                 await _context.SaveChangesAsync();
 
                 return true;

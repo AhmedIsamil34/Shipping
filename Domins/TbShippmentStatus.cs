@@ -19,5 +19,5 @@ public partial class TbShippmentStatus : BaseTable
 
     public virtual TbCarrier Carrier { get; set; } = null!;
 
-    public virtual TbShippment? Shippment { get; set; }
+    public virtual TbShipment? Shippment { get; set; }
 }

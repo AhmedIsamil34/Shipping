@@ -28,62 +28,107 @@ namespace UI.Services
                 _logger = logger;
             }
 
-            // =========================================
-            // Register
-            // =========================================
+        // =========================================
+        // Register
+        // =========================================
 
-            public async Task<UserResultDto> RegisterAsync(UserDto model)
+
+
+
+        public async Task<UserResultDto> RegisterAsync(UserDto model)
+        {
+            if (model.Password != model.ConfirmPassword)
             {
-                try
+                return new UserResultDto { Success = false, Errors = new[] { "Passwords do not match." } };
+            }
+
+            try
+            {
+                // 1. Create ApplicationUser
+                var user = new ApplicationUser
                 {
-                    var user = new ApplicationUser
+                    UserName = model.Email,
+                    Email = model.Email,
+                    FirstName = model.FirstName,
+                    LastName = model.LastName,
+                    Phone = model.Phone
+                };
+
+                // 2. Create user
+                var result = await _userManager.CreateAsync(
+                    user,
+                    model.Password);
+
+                if (!result.Succeeded)
+                {
+                    return new UserResultDto
                     {
-                        UserName = model.Email,
-                        Email = model.Email
+                        Success = false,
+                        Errors = result.Errors
+                            .Select(x => x.Description)
+                            .ToList()
                     };
+                }
 
-                    var result = await _userManager.CreateAsync(
-                        user,
-                        model.Password);
+                // 3. Define default role
+                // const string roleName = AppRoles.Customer;
+                const string roleName = "User";
 
-                    if (!result.Succeeded)
+                // 4. Add role to user
+                var roleResult = await _userManager.AddToRoleAsync(
+                    user,
+                    roleName);
+
+                if (!roleResult.Succeeded)
+                {
+                    // Rollback: Delete user if role assignment fails
+                    var deleteResult = await _userManager.DeleteAsync(user);
+
+                    if (!deleteResult.Succeeded)
                     {
-                        return new UserResultDto
-                        {
-                            Success = false,
-                            Errors = result.Errors
-                                .Select(x => x.Description)
-                                .ToList()
-                        };
+                        _logger.LogError(
+                            "Failed to delete user {Email} after role assignment failure.",
+                            model.Email);
                     }
 
                     return new UserResultDto
                     {
-                        Success = true,
-                        Errors = []
-                    };
-                }
-                catch (Exception ex)
-                {
-                    _logger.LogError(
-                        ex,
-                        "Error occurred while registering user with email {Email}",
-                        model.Email);
-
-                    return new UserResultDto
-                    {
                         Success = false,
-                        Errors = ["An unexpected error occurred."]
+                        Errors = roleResult.Errors
+                            .Select(x => x.Description)
+                            .ToList()
                     };
                 }
+
+                // 5. Return success
+                return new UserResultDto
+                {
+                    Success = true,
+                    Errors = []
+                };
             }
+            catch (Exception ex)
+            {
+                _logger.LogError(
+                    ex,
+                    "Error occurred while registering user with email {Email}",
+                    model.Email);
+
+                return new UserResultDto
+                {
+                    Success = false,
+                    Errors = ["An unexpected error occurred."]
+                };
+            }
+        }
 
 
-            // =========================================
-            // Login
-            // =========================================
 
-            public async Task<UserResultDto> LoginAsync(UserDto model)
+        // =========================================
+        // Login
+        // =========================================
+
+        public async Task<UserResultDto> LoginAsync(LoginDto model)
             {
                 try
                 {
@@ -157,12 +202,16 @@ namespace UI.Services
 
                     if (user == null)
                         return null;
-
-                    return new UserDto
+                var roles = await _userManager.GetRolesAsync(user);
+                return new UserDto
                     {
                         Id = Guid.Parse(user.Id),
-                        Email = user.Email ?? string.Empty
-                    };
+                        Email = user.Email ?? string.Empty,
+                        FirstName = user.FirstName ?? string.Empty,
+                        LastName = user.LastName ?? string.Empty,
+                        Phone = user.PhoneNumber ?? string.Empty,
+                            Role = roles.FirstOrDefault() ?? string.Empty
+                };
                 }
                 catch (Exception ex)
                 {
@@ -184,10 +233,15 @@ namespace UI.Services
                 if (user == null)
                     return null;
 
+                var roles = await _userManager.GetRolesAsync(user);
                 return new UserDto
                 {
                     Id = Guid.Parse(user.Id),
-                    Email = user.Email ?? string.Empty
+                    Email = user.Email ?? string.Empty,
+                    FirstName = user.FirstName ?? string.Empty,
+                    LastName = user.LastName ?? string.Empty,
+                    Phone = user.PhoneNumber ?? string.Empty,
+                    Role = roles.FirstOrDefault() ?? string.Empty
                 };
             }
             catch (Exception ex)

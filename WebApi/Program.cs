@@ -50,8 +50,9 @@ using (var scope = app.Services.CreateScope())
 
     await dbContext.Database.MigrateAsync();
 
-    await ContextConfig.SeedDataAsync(
-        userManager,
+  await ContextConfig.SeedDataAsync(
+     
+      userManager,
         roleManager);
 }
 app.Run();

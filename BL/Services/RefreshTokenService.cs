@@ -42,7 +42,7 @@ namespace BL.Services
 
             }
             var dbTokens = _mapper.Map<RefreshTokenDto, TbRefreshTokens>(RefreshTokenDto);
-            _repository.AddAsync(dbTokens);
+            await _repository.AddAsync(dbTokens);
             return true;
 
         }

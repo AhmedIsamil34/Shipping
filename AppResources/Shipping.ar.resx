@@ -117,14 +117,53 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="ConfirmPasswordRequired" xml:space="preserve">
+    <value>تأكيد كلمة المرور مطلوب.</value>
+  </data>
   <data name="CountryName" xml:space="preserve">
     <value>اسم الدولة</value>
+  </data>
+  <data name="EmailRequired" xml:space="preserve">
+    <value>البريد الإلكتروني مطلوب.</value>
   </data>
   <data name="FactorRange" xml:space="preserve">
     <value>المعامل يجب ان لا يكون صفر و ليس اكبر من 10</value>
   </data>
   <data name="FactorRequired" xml:space="preserve">
     <value>معامل الشحن</value>
+  </data>
+  <data name="FirstNameMaxLength" xml:space="preserve">
+    <value>يجب ألا يزيد الاسم الأول عن 50 حرفًا.</value>
+  </data>
+  <data name="FirstNameRequired" xml:space="preserve">
+    <value>الاسم الأول مطلوب.</value>
+  </data>
+  <data name="InvalidEmail" xml:space="preserve">
+    <value>صيغة البريد الإلكتروني غير صحيحة.</value>
+  </data>
+  <data name="InvalidPhone" xml:space="preserve">
+    <value>صيغة رقم الهاتف غير صحيحة.</value>
+  </data>
+  <data name="LastNameMaxLength" xml:space="preserve">
+    <value>يجب ألا يزيد الاسم الأخير عن 50 حرفًا.</value>
+  </data>
+  <data name="LastNameRequired" xml:space="preserve">
+    <value>الاسم الأخير مطلوب.\</value>
+  </data>
+  <data name="PasswordMinLength" xml:space="preserve">
+    <value>يجب أن تكون كلمة المرور 6 أحرف على الأقل.</value>
+  </data>
+  <data name="PasswordMismatch" xml:space="preserve">
+    <value>كلمتا المرور غير متطابقتين.</value>
+  </data>
+  <data name="PasswordRequired" xml:space="preserve">
+    <value>كلمة المرور مطلوبة.</value>
+  </data>
+  <data name="PhoneRequired" xml:space="preserve">
+    <value>رقم الهاتف مطلوب.</value>
+  </data>
+  <data name="RoleRequired " xml:space="preserve">
+    <value>الدور مطلوب.</value>
   </data>
   <data name="ShippingTypes" xml:space="preserve">
     <value>انواع الشحن</value>

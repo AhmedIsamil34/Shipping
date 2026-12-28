@@ -60,7 +60,7 @@ namespace WebApi.Controllers
 
         [HttpPost("login")]
         [AllowAnonymous]
-        public async Task<IActionResult> Login([FromBody] UserDto model)
+        public async Task<IActionResult> Login([FromBody] LoginDto model)
         {
             // 1. Validate user credentials
             var result = await _userService.LoginAsync(model);
@@ -111,7 +111,7 @@ namespace WebApi.Controllers
                 CurrentState = 1
             };
 
-            await _refreshTokenService.Refresh(refreshTokenDto);
+      await _refreshTokenService.Refresh(refreshTokenDto);
 
             // 6. Save Refresh Token in HttpOnly Cookie
             Response.Cookies.Append(

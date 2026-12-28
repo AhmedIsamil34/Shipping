@@ -1,7 +1,9 @@
 ﻿using BL.Contracts;
+using BL.Contracts.Shipment;
+using BL.Contracts.Shipment.Shipment;
 using BL.Mapping;
 using BL.Services;
-
+using BL.Services.Shipment;
 using DAL;
 using DAL.Contracts;
 using DAL.Repositories;
@@ -24,14 +26,14 @@ namespace WebApi
         [Obsolete]
         public static void RegisterServices(WebApplicationBuilder builder)
         {
-            /*
+            
             builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
          .AddCookie(options =>
          {
              options.LoginPath = "/login";
              options.AccessDeniedPath = "/access-denied";
          });
-            */
+            
             
             
             //maping
@@ -128,6 +130,13 @@ namespace WebApi
                 typeof(IViewRepository<>),
                 typeof(ViewRepository<>));
             builder.Services.AddScoped<ITokenService, TokenService>();
+            builder.Services.AddScoped<ISenderService, SenderService>();
+            builder.Services.AddScoped<IReceiverService, ReceiverService>();
+
+            builder.Services.AddScoped<IShipment, ShipmentService>();
+            builder.Services.AddScoped<ITrackingNumberService, TrackingNumberService>();
+            builder.Services.AddScoped<IRateCalculatorService, RateCalculatorService>();
+            builder.Services.AddScoped<IPaymentMethods, PaymentMethodsService>();
 
         }
     }
